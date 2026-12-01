@@ -69,7 +69,7 @@ class NewsfeedScreen extends StatelessWidget {
         ),
         NewsfeedCard(
           userName: 'Naruto',
-          postContent: 'I am going to be Hokage!',
+          postContent: 'Dattebayo!',
           date: '7 hours ago',
           numOfLikes: 10000,
           hasImage: false,
