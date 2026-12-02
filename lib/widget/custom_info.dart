@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'custom_text.dart'; // Ensure this is imported
+import 'custom_text.dart'; 
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
@@ -23,7 +23,7 @@ class NotificationWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Profile Image
+          
           CircleAvatar(
             radius: ScreenUtil().setSp(20),
             backgroundImage: avatarUrl.startsWith('http')
@@ -34,7 +34,7 @@ class NotificationWidget extends StatelessWidget {
           ),
           SizedBox(width: ScreenUtil().setSp(10)),
           
-          // Text Column
+          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +61,7 @@ class NotificationWidget extends StatelessWidget {
             ),
           ),
           
-          // Options icon
+          
           const Icon(Icons.more_horiz, color: Colors.grey),
         ],
       ),

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../widget/notification_widget.dart';
+import '../widget/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -9,7 +9,7 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  // Creating a list of mock data for the 20 notifications
+
   final List<Map<String, String>> notifications = [
     {'name': 'Subaru', 'action': 'liked your post.', 'time': '10m', 'image': 'assets/images/subaru.jpg'},
     {'name': 'Kirito', 'action': 'commented: "Let\'s clear this floor!"', 'time': '30m', 'image': 'assets/images/kirito.png'},

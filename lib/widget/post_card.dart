@@ -89,27 +89,36 @@ class NewsfeedCard extends StatelessWidget {
               imageUrl: imageUrl,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
+            
+            // FIX 1: Wrapped buttons in Expanded to prevent Overflow
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                LikeButtonWidget(
-                  numOfLikes: numOfLikes ?? 0,
-                  onPressed: () {},
+                Expanded(
+                  child: LikeButtonWidget(
+                    numOfLikes: numOfLikes ?? 0,
+                    onPressed: () {},
+                  ),
                 ),
-                CommentButtonWidget(
-                  onPressed: () {},
+                Expanded(
+                  child: CommentButtonWidget(
+                    onPressed: () {},
+                  ),
                 ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: Icon(Icons.redo, color: fbDarkPrimary),
-                  label: CustomText(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () {},
+                    icon: Icon(Icons.redo, color: fbDarkPrimary, size: ScreenUtil().setSp(16)),
+                    label: CustomText(
+                      text: 'Share',
+                      fontSize: ScreenUtil().setSp(12),
+                      color: fbDarkPrimary,
+                    ),
                   ),
                 ),
               ],
             ),
+            
             Row(
               children: [
                 UserAvatarWidget(
@@ -117,26 +126,29 @@ class NewsfeedCard extends StatelessWidget {
                   radius: ScreenUtil().setSp(12),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
-                Container(
-                  padding: EdgeInsets.fromLTRB(
-                    ScreenUtil().setWidth(10),
-                    0,
-                    0,
-                    0,
-                  ),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(330),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(ScreenUtil().setSp(10)),
+                
+                // FIX 2: Wrapped comment box in Expanded and removed hardcoded width (330)
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.fromLTRB(
+                      ScreenUtil().setWidth(10),
+                      0,
+                      0,
+                      0,
                     ),
-                  ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
+                    alignment: Alignment.centerLeft,
+                    height: ScreenUtil().setHeight(25),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(ScreenUtil().setSp(10)),
+                      ),
+                    ),
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
+                    ),
                   ),
                 ),
               ],
@@ -217,6 +229,7 @@ class UserAvatarWidget extends StatelessWidget {
     );
   }
 }
+
 class LikeButtonWidget extends StatelessWidget {
   final int numOfLikes;
   final VoidCallback onPressed;
@@ -231,7 +244,7 @@ class LikeButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: Icon(Icons.thumb_up, color: fbPrimary),
+      icon: Icon(Icons.thumb_up, color: fbPrimary, size: ScreenUtil().setSp(16)),
       label: CustomText(
         text: numOfLikes.toString(),
         fontSize: ScreenUtil().setSp(12),
@@ -253,7 +266,7 @@ class CommentButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: Icon(Icons.comment, color: fbDarkPrimary),
+      icon: Icon(Icons.comment, color: fbDarkPrimary, size: ScreenUtil().setSp(16)),
       label: CustomText(
         text: 'Comment',
         fontSize: ScreenUtil().setSp(12),

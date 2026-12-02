@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import '../widget/newsfeed_card.dart'; // Make sure this path is correct!
+import '../widget/post_card.dart'; 
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Note: We removed 'const' from the ListView children below
+    
     return ListView(
       children: [
         NewsfeedCard(
@@ -15,7 +15,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '10 hours ago',
           numOfLikes: 10,
           hasImage: false,
-          avatarUrl: 'assets/images/subaru.jpg', // Assuming you have this local
+          avatarUrl: 'assets/images/subaru.jpg', 
         ),
         NewsfeedCard(
           userName: 'Kirito',

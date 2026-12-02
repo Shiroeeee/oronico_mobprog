@@ -4,6 +4,7 @@ import '../constant.dart';
 import '../widget/custom_text.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import 'profile_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -31,15 +32,19 @@ class _HomeScreenState extends State<HomeScreen> {
           fontWeight: FontWeight(700),
         ),
       ),
-      body: PageView(
-        controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
-        onPageChanged: (page) {
-          setState(() {
-            _selectedIndex = page;
-          });
-        },
-      ),
+body: PageView(
+  controller: _pageController,
+  onPageChanged: (page) {
+    setState(() {
+      _selectedIndex = page;
+    });
+  },
+  children: const <Widget>[
+    NewsfeedScreen(),       
+    NotificationScreen(),  
+    ProfileScreen(),       
+  ],
+),
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
@@ -49,6 +54,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+    icon: Icon(Icons.person), 
+    label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,
@@ -64,3 +73,4 @@ class _HomeScreenState extends State<HomeScreen> {
     _pageController.jumpToPage(value);
   }
 }
+
