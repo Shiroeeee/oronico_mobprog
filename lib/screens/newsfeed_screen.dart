@@ -9,6 +9,25 @@ class NewsfeedScreen extends StatelessWidget {
     
     return ListView(
       children: [
+        // Add this right at the top of your ListView in newsfeed_screen.dart
+      NewsfeedCard(
+        userName: 'Joshua Oronico', // Your name
+        postContent: 'Natsuki Subarushii!', // Your caption
+        date: 'Just now',
+        numOfLikes: 30,
+        hasImage: true, 
+        imageUrl: 'https://server.wallpaperalchemy.com/storage/wallpapers/10087/rezero-desert-escape-battle-4k-anime-wallpaper.jpeg',
+        avatarUrl: 'assets/images/profile_screen/my_profile.jpg', // Your local profile picture
+),
+        NewsfeedCard(
+          userName: 'Victor Von Doom',
+          postContent: 'Exploring the mysteries of the multiverse.',
+          date: 'October 10, 2023',
+          numOfLikes: 1200,
+          hasImage: true, 
+          imageUrl: 'https://server.wallpaperalchemy.com/storage/wallpapers/10429/doctor-doom-marvel-throne-hall-4k-wallpaper.jpeg',
+          avatarUrl: 'https://server.wallpaperalchemy.com/storage/wallpapers/10425/marvel-doctor-doom-green-armor-4k-wallpaper.jpeg',
+),
         NewsfeedCard(
           userName: 'Subaru',
           postContent: 'No matter how tough the loop gets, I will never give up!',

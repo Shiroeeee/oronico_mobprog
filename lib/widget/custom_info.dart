@@ -1,69 +1,106 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'custom_text.dart'; 
+import '../constant.dart';
+import 'custom_text.dart';
+import '../screens/detail_screen.dart'; 
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
     super.key,
     required this.name,
-    required this.avatarUrl,
+    required this.post,
     required this.description,
-    required this.time,
+    this.avatarImage,
+    this.icon = const Icon(Icons.person),
+    this.date = 'October 10, 2023',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.imageUrl = '',
+    this.postContent = '', 
   });
-  
+
+  final String postContent;
+  final String? avatarImage;
   final String name;
-  final String avatarUrl;
+  final String post;
   final String description;
-  final String time;
+  final Icon icon;
+  final int numOfLikes;
+  final bool atProfiles;
+  final String imageUrl;
+  final String date;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          
-          CircleAvatar(
-            radius: ScreenUtil().setSp(20),
-            backgroundImage: avatarUrl.startsWith('http')
-                ? NetworkImage(avatarUrl) as ImageProvider
-                : AssetImage(avatarUrl) as ImageProvider,
-            backgroundColor: Colors.grey[300],
-            child: avatarUrl.isEmpty ? const Icon(Icons.person, color: Colors.white) : null,
-          ),
-          SizedBox(width: ScreenUtil().setSp(10)),
-          
-          
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(16),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
+      child: InkWell(
+        onTap: () {
+          // If it's a profile info, don't navigate. If it's a post, navigate.
+          if (!atProfiles) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: postContent,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: imageUrl,
+                  profileImageUrl: avatarImage ?? '',
                 ),
-                SizedBox(height: ScreenUtil().setHeight(3)),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(14),
-                  color: Colors.black87,
-                ),
-                SizedBox(height: ScreenUtil().setHeight(5)),
-                CustomText(
-                  text: time,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.grey,
-                ),
-              ],
+              ),
+            );
+          }
+        },
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: ScreenUtil().setSp(25),
+              backgroundColor: Colors.grey[300],
+              // DYNAMIC CHECK: Handles local assets and web URLs
+              backgroundImage: avatarImage != null && avatarImage!.isNotEmpty
+                  ? (avatarImage!.startsWith('http')
+                      ? NetworkImage(avatarImage!) as ImageProvider
+                      : AssetImage(avatarImage!) as ImageProvider)
+                  : null,
+              child: avatarImage == null || avatarImage!.isEmpty
+                  ? const Icon(Icons.person)
+                  : null,
             ),
-          ),
-          
-          
-          const Icon(Icons.more_horiz, color: Colors.grey),
-        ],
+            SizedBox(width: ScreenUtil().setSp(10)),
+            
+            // Expanded ensures the text doesn't overflow the screen
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(16),
+                    color: fbDarkPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(3)),
+                  CustomText(
+                    text: 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: fbDarkPrimary,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(3)),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: fbDarkPrimary,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ],
+              ),
+            ),
+            
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }

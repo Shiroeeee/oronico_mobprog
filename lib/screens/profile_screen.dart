@@ -16,6 +16,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final String myName = 'Joshua Oronico'; 
   final String followersCount = '3.2K';
   final String followingCount = '550';
+  final String myCoverPhoto = 'https://cdn.theanimegallery.com/theanimegallery/03dc1c19-0f31-4128-87fd-6683c204cd4a-anime-car-wallpaper.webp'; 
 
   @override
   Widget build(BuildContext context) {
@@ -30,19 +31,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Container(
-                    height: 200,
-                    decoration: const BoxDecoration(
-                      color: Colors.grey,
-                      image: DecorationImage(
-                      
-                        image: AssetImage(
-                          'assets/images/profile_screen/porsche.jpg',
-                        ),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
+Container(
+  height: 200,
+  decoration: BoxDecoration(
+    color: Colors.grey,
+    image: DecorationImage(
+      // 3. The check uses the variable
+      image: myCoverPhoto.startsWith('http')
+          ? NetworkImage(myCoverPhoto) as ImageProvider
+          : AssetImage(myCoverPhoto) as ImageProvider,
+      fit: BoxFit.cover,
+    ),
+  ),
+),
                   Positioned(
                     bottom: -50,
                     left: ScreenUtil().setWidth(20),

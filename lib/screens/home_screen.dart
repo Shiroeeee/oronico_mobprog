@@ -25,9 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: 'Fishbook',
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
+          color: const Color.fromARGB(255, 178, 1, 45),
           fontFamily: 'Klavika',
           fontWeight: FontWeight(700),
         ),
